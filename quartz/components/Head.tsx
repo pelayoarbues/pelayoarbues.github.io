@@ -1,5 +1,5 @@
 import { i18n } from "../i18n"
-import { FullSlug, getFileExtension, joinSegments, pathToRoot } from "../util/path"
+import { FullSlug, getFileExtension, joinSegments, pathToRoot, simplifySlug } from "../util/path"
 import { CSSResourceToStyleElement, JSResourceToScriptElement } from "../util/resources"
 import { googleFontHref, googleFontSubsetHref } from "../util/theme"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
@@ -27,9 +27,34 @@ export default (() => {
     const baseDir = fileData.slug === "404" ? path : pathToRoot(fileData.slug!)
     const iconPath = joinSegments(baseDir, "static/icon.png")
 
-    // Url of current page
-    const socialUrl =
-      fileData.slug === "404" ? url.toString() : joinSegments(url.toString(), fileData.slug!)
+    // Pretty URL: "index" -> https://host/ , folder indexes keep a trailing slash.
+    const canonicalHref =
+      cfg.baseUrl && fileData.slug
+        ? joinSegments(`https://${cfg.baseUrl}`, simplifySlug(fileData.slug))
+        : undefined
+    const personJsonLd = cfg.baseUrl
+      ? JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Person",
+          name: "Pelayo Arbués",
+          url: joinSegments(`https://${cfg.baseUrl}`, "/"),
+          jobTitle: "Chief Data & AI Officer",
+          worksFor: {
+            "@type": "Organization",
+            name: "idealista",
+          },
+          alumniOf: {
+            "@type": "CollegeOrUniversity",
+            name: "University of Oviedo",
+          },
+          sameAs: [
+            "https://www.linkedin.com/in/pelayoarbues",
+            "https://twitter.com/pelayoarbues",
+            "https://github.com/pelayoarbues",
+            "https://bsky.app/profile/pelayoarbues.com",
+          ],
+        }).replace(/</g, "\\u003c")
+      : undefined
 
     const usesCustomOgImage = ctx.cfg.plugins.emitters.some(
       (e) => e.name === CustomOgImagesEmitterName,
@@ -83,11 +108,18 @@ export default (() => {
           </>
         )}
 
-        {cfg.baseUrl && (
+        {canonicalHref && (
           <>
+            <link rel="canonical" href={canonicalHref} />
             <meta property="twitter:domain" content={cfg.baseUrl}></meta>
-            <meta property="og:url" content={socialUrl}></meta>
-            <meta property="twitter:url" content={socialUrl}></meta>
+            <meta property="og:url" content={canonicalHref}></meta>
+            <meta property="twitter:url" content={canonicalHref}></meta>
+            {personJsonLd && (
+              <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: personJsonLd }}
+              />
+            )}
           </>
         )}
 

@@ -7,7 +7,7 @@ configuration:
   analytics:
     provider: plausible
   locale: en-US
-  baseUrl: pelayoarbues.com
+  baseUrl: www.pelayoarbues.com
   ignorePatterns:
     - private
     - templates
@@ -150,6 +150,12 @@ plugins:
       rssIncludedSections:
         - notes
         - writing
+      # Keep literature notes published, but out of the sitemap and out of the
+      # full-text search index. Titles, links, and tags stay in contentIndex.json.
+      sitemapExcludePrefixes:
+        - literature-notes
+      omitContentPrefixes:
+        - literature-notes
   - source: github:quartz-community/favicon
     enabled: true
   - source: github:quartz-community/og-image
@@ -247,7 +253,7 @@ plugins:
         Unsplash: https://unsplash.com/es/@pelayoarbues
         Twitter: https://www.twitter.com/pelayoarbues
         GitHub: https://github.com/pelayoarbues
-        RSS: https://pelayoarbues.com/index.xml
+        RSS: https://www.pelayoarbues.com/index.xml
   - source: github:quartz-community/recent-notes
     enabled: false
   - source: github:quartz-community/spacer

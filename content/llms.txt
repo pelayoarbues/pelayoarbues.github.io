@@ -1,0 +1,26 @@
+# Pelayo Arbués
+
+> Chief Data & AI Officer at idealista (since June 2025). Personal site and digital garden.
+
+## Start here
+
+- [Bio](https://www.pelayoarbues.com/mocs/bio): background, career timeline, teaching, and publications
+- [Now](https://www.pelayoarbues.com/mocs/now): current priorities
+- [Office hours](https://www.pelayoarbues.com/notes/office-hours): how to book a conversation
+
+## Writing
+
+- [Notes](https://www.pelayoarbues.com/notes/)
+- [Digital garden](https://www.pelayoarbues.com/mocs/digital-garden)
+- [RSS](https://www.pelayoarbues.com/index.xml)
+
+## Literature notes
+
+Pages under [/literature-notes/](https://www.pelayoarbues.com/literature-notes/) are personal reading captures, not essays written for this site.
+
+## Contact
+
+- [LinkedIn](https://www.linkedin.com/in/pelayoarbues)
+- [Twitter](https://twitter.com/pelayoarbues)
+- [GitHub](https://github.com/pelayoarbues)
+- [Bluesky](https://bsky.app/profile/pelayoarbues.com)
