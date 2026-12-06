@@ -38,7 +38,7 @@ export default (() => {
           "@type": "Person",
           name: "Pelayo Arbués",
           url: joinSegments(`https://${cfg.baseUrl}`, "/"),
-          jobTitle: "Chief Data & AI Officer",
+          description: "Leads AI and Data Science at idealista",
           worksFor: {
             "@type": "Organization",
             name: "idealista",
