@@ -11,6 +11,17 @@ const defaultOptions = {
   rssSlug: "index",
   includeEmptyFiles: true,
   rssIncludedSections: ["notes", "writing"],
+  sitemapExcludePrefixes: [],
+  omitContentPrefixes: [],
+}
+
+function matchesPrefix(slug, prefixes) {
+  if (!prefixes?.length) return false
+  return prefixes.some((prefix) => {
+    const normalized = String(prefix).replace(/^\/+|\/+$/g, "")
+    if (!normalized) return false
+    return slug === normalized || slug.startsWith(`${normalized}/`)
+  })
 }
 
 const write = async ({ ctx, content, slug, ext }) => {
@@ -21,7 +32,7 @@ const write = async ({ ctx, content, slug, ext }) => {
   return pathToPage
 }
 
-function generateSiteMap(cfg, idx) {
+function generateSiteMap(cfg, idx, options) {
   const base = cfg.baseUrl ?? ""
   const createURLEntry = (slug, content) => `<url>
     <loc>https://${joinSegments(base, encodeURI(slug))}</loc>
@@ -29,6 +40,7 @@ function generateSiteMap(cfg, idx) {
   </url>`
 
   const urls = Array.from(idx)
+    .filter(([slug]) => !matchesPrefix(slug, options.sitemapExcludePrefixes))
     .map(([slug, content]) => createURLEntry(simplifySlug(slug), content))
     .join("")
 
@@ -103,13 +115,14 @@ export const ContentIndex = (opts) => {
 
       if (options.includeEmptyFiles || (text && text !== "")) {
         const frontmatter = data.frontmatter ?? {}
+        const omitBody = matchesPrefix(slug, options.omitContentPrefixes)
         linkIndex.set(slug, {
           slug,
           filePath: data.relativePath,
           title: frontmatter.title ?? "",
           links: data.links ?? [],
           tags: frontmatter.tags ?? [],
-          content: text ?? "",
+          content: omitBody ? "" : (text ?? ""),
           date,
           description: data.description ?? "",
         })
@@ -121,7 +134,7 @@ export const ContentIndex = (opts) => {
       outputs.push(
         await write({
           ctx,
-          content: generateSiteMap(cfg, linkIndex),
+          content: generateSiteMap(cfg, linkIndex, options),
           slug: "sitemap",
           ext: ".xml",
         }),

@@ -33,7 +33,9 @@
       "rssIncludedSections": [
         "notes",
         "writing"
-      ]
+      ],
+      "sitemapExcludePrefixes": [],
+      "omitContentPrefixes": []
     }
   }
 }

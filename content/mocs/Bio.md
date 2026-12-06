@@ -9,7 +9,7 @@ cssclasses:
 
 ![Portrait of Pelayo Arbués](attachments/pelayo.webp)
 
-I lead Data and AI at [idealista](https://www.idealista.com), Southern Europe's largest real estate marketplace. My team has shipped more than 90 AI projects across automated valuation, search ranking, fraud detection, and content moderation. My work sits at the intersection of applied machine learning, spatial data science, and the messy reality of making AI useful inside a product organization.
+I lead AI and Data Science at [idealista](https://www.idealista.com), Southern Europe's largest real estate marketplace. My team has shipped more than 90 AI projects across automated valuation, search ranking, fraud detection, and content moderation. My work sits at the intersection of applied machine learning, spatial data science, and the messy reality of making AI useful inside a product organization.
 
 Before idealista, I worked as a data science consultant at BBVA Next Technologies, building recommender systems and loyalty models for products reaching seven million customers. Before moving into industry, I earned a Ph.D. in Economics from the University of Oviedo and published seven peer-reviewed papers.
 
@@ -33,6 +33,14 @@ timeline
         2018 : Lead data scientist at idealista/data
         2020 : Head of Data Science & AI at idealista
 ```
+
+- 2007: Researcher
+- 2010: Ph.D. thesis
+- 2013: Postdoctoral researcher
+- 2015: First solo data scientist at Weplan
+- 2016: Data science consultant at BBVA Next
+- 2018: Lead data scientist at idealista/data
+- 2020: Head of Data Science & AI at idealista
 
 ## Teaching & Speaking
 

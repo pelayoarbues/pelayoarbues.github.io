@@ -8,6 +8,10 @@ export interface ContentIndexOptions {
   rssSlug: string
   includeEmptyFiles: boolean
   rssIncludedSections: string[]
+  /** Slug prefixes left out of sitemap.xml. Pages are still emitted. */
+  sitemapExcludePrefixes?: string[]
+  /** Slug prefixes whose full text is omitted from contentIndex.json. */
+  omitContentPrefixes?: string[]
 }
 
 export type ContentIndexMap = Map<FullSlug, ContentDetails>
