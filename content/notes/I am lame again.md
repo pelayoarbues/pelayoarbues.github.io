@@ -1,0 +1,9 @@
+Tuesday the 8th of December I torn my left knee. Again. I had spent a wonderful weekend in León, my hometown. It had been a while since last time I had been for long there, spending time with my crew of friends, those who I love the most. I travelled there with my wife and daughter, and we all had a great time together with my friends and their heirs.
+
+On Tuesday morning we were all on holidays, so we went to the stakepark to spent the last few hours and let our children play and skate where we, the old guys, had spent most of our teeanage and early twenties days. Kids were skating and having fun together. 
+
+By the end of the session I picked up on of the kids skateboards and started fooling around. I managed to run for a while but in one of the drop ins in the bowl I twisted my leg and I knew it was not good. I felt the knee drifting. I 
+
+I hadn´t been in a skatepark since I torn the ACL and meniscus on my right leg in 2014. So I was not ready to pick up a skateboard and go around as if I was still 23, when I am 43. It was something really stupid from me. I never regret a thing, not even in this times of pain, but I felt really stupid. 
+
+I have a problem when it comes to accepting that my body is not the same as it used to be. I am a really sporty person, and my brains are wired on a few sports: tennis, football and skateboard, mainly. And when I do one of those my brain still knows how to handle the movements, even in a mechanical way. But my body doesn´t follow although I am somehow fitter then in my 30s. I know there is a lesson there to learn. I need to accept the limitations that body poses my age and after many knee injuries. I should be much more careful. And I know it deep in my core, that´s why I quit football and skateboa
