@@ -1,6 +1,6 @@
 ---
 title: Now
-date: 2026-09-20
+date: 2026-10-13
 tags:
   - personal
   - MOC
@@ -8,7 +8,7 @@ tags:
 
 Currently, I am focused on:
 - Enjoying time with my wife and daughter
-- Trying to go to the gym 4x a week
+- Recovering my torn knee
 - Meditating every night
 - Pushing AI adoption company-wide
 - Building agentic systems between meetings
