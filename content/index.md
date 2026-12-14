@@ -5,8 +5,6 @@ tags:
   - MOC
 ---
 
-# Pelayo Arbués
-
 Hi, I’m [Pelayo](mocs/Bio.md).
 
 I build products powered by Data and Artificial Intelligence and I also build the teams behind it. I lead AI and Data Science at [idealista](https://www.idealista.com), teach applied AI, and [write](mocs/moc-management) about where AI models, products, and organizations meet.
