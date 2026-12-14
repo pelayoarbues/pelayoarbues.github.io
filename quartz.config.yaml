@@ -112,7 +112,9 @@ plugins:
     enabled: true
     options:
       useThemeFonts: false
-      fontOrigin: googleFonts
+      # The theme already requests these faces from Google Fonts. "local" keeps
+      # the font-family rules without a second stylesheet request.
+      fontOrigin: local
       title: Inter
       header: Inter
       body: Roboto

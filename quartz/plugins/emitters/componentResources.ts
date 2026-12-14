@@ -22,6 +22,7 @@ import {
 import { Features, transform } from "lightningcss"
 import { transform as transpile } from "esbuild"
 import { write } from "./helpers"
+import { katexLazyLoader } from "../../util/katex"
 
 function hashContent(content: string | Buffer): string {
   return createHash("sha256").update(content).digest("hex").slice(0, 8)
@@ -388,6 +389,9 @@ export const ComponentResources: QuartzEmitterPlugin = () => {
           .join("\n")
       }
 
+      // Load KaTeX only once math markup is in the document (navigation and previews).
+      postscript += `\n${katexLazyLoader()}`
+
       const lightningTargets = {
         safari: (15 << 16) | (6 << 8), // 15.6
         ios_saf: (15 << 16) | (6 << 8), // 15.6
@@ -404,66 +408,58 @@ export const ComponentResources: QuartzEmitterPlugin = () => {
         include: Features.MediaQueries,
       }).code.toString()
 
-      const cssStringToFilename = new Map<string, string>()
+      // Every page already linked every component stylesheet. Fold them into
+      // index.css, in the same order and cascade layer, so the first render
+      // waits on one file instead of dozens.
+      const bundledCssParts = [cssContent]
+      const seenComponentCss = new Set<string>()
       for (const cssString of componentResources.componentCssStrings) {
-        if (cssStringToFilename.has(cssString)) continue
+        if (seenComponentCss.has(cssString)) continue
+        seenComponentCss.add(cssString)
 
         const wrapped = `@layer quartz-base {\n${cssString}\n}`
-        const minified = transform({
-          filename: "component.css",
-          code: Buffer.from(wrapped),
-          minify: true,
-          targets: lightningTargets,
-          include: Features.MediaQueries,
-        }).code.toString()
-
-        const hash = hashContent(minified)
-        const slug = `component-${hash}`
-        const filename = `${slug}.css`
-        cssStringToFilename.set(cssString, filename)
-
-        yield write({
-          ctx,
-          slug: slug as FullSlug,
-          ext: ".css",
-          content: minified,
-        })
-      }
-
-      ctx.componentCssMap = cssStringToFilename
-
-      // Extract inline CSS/JS from plugin externalResources() into external files.
-      // This prevents large inline payloads (e.g. theme CSS) from being duplicated
-      // into every HTML page's <head>.
-      const extractedInlineResources = new Map<string, string>()
-      for (const cssResource of resources.css) {
-        if (!(cssResource.inline ?? false)) continue
-
-        let output: string
-        try {
-          output = transform({
-            filename: "plugin-resource.css",
-            code: Buffer.from(cssResource.content),
+        bundledCssParts.push(
+          transform({
+            filename: "component.css",
+            code: Buffer.from(wrapped),
             minify: true,
             targets: lightningTargets,
             include: Features.MediaQueries,
-          }).code.toString()
-        } catch {
-          output = cssResource.content
-        }
-
-        const hash = hashContent(output)
-        const slug = `static/resource-style-${hash}`
-        const filename = `${slug}.css`
-        extractedInlineResources.set(cssResource.content, filename)
-
-        yield write({
-          ctx,
-          slug: slug as FullSlug,
-          ext: ".css",
-          content: output,
-        })
+          }).code.toString(),
+        )
       }
+
+      // Inline plugin CSS (font rules, code-block buttons) used to be a
+      // separate render-blocking file per plugin. Append it after component
+      // CSS so it still overrides the base layer.
+      const bundledInlineCss = new Set<string>()
+      for (const cssResource of resources.css) {
+        if (!(cssResource.inline ?? false)) continue
+        if (bundledInlineCss.has(cssResource.content)) continue
+        bundledInlineCss.add(cssResource.content)
+
+        try {
+          bundledCssParts.push(
+            transform({
+              filename: "plugin-resource.css",
+              code: Buffer.from(cssResource.content),
+              minify: true,
+              targets: lightningTargets,
+              include: Features.MediaQueries,
+            }).code.toString(),
+          )
+        } catch {
+          bundledCssParts.push(cssResource.content)
+        }
+      }
+
+      ctx.componentCssMap = new Map()
+      ctx.bundledInlineCss = bundledInlineCss
+      const bundledCss = bundledCssParts.join("\n")
+
+      // Extract inline JS from plugin externalResources() into external files
+      // so it is not copied into every HTML page.
+      const extractedInlineResources = new Map<string, string>()
 
       for (const jsResource of resources.js) {
         if (jsResource.contentType !== "inline") continue
@@ -485,7 +481,7 @@ export const ComponentResources: QuartzEmitterPlugin = () => {
 
       ctx.extractedInlineResources = extractedInlineResources
 
-      const cssHash = useHashing ? hashContent(cssContent) : null
+      const cssHash = useHashing ? hashContent(bundledCss) : null
       const prescriptHash = useHashing ? hashContent(prescript) : null
       const postscriptHash = useHashing ? hashContent(postscript) : null
 
@@ -503,7 +499,7 @@ export const ComponentResources: QuartzEmitterPlugin = () => {
         ctx,
         slug: cssSlug as FullSlug,
         ext: ".css",
-        content: cssContent,
+        content: bundledCss,
       })
 
       yield write({
