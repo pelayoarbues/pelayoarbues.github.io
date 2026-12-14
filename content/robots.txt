@@ -1,0 +1,23 @@
+User-agent: *
+Allow: /
+
+# Training crawlers may fetch the site, except personal reading notes.
+# On-demand fetchers (ChatGPT-User, Claude-User, OAI-SearchBot) are not listed
+# here, so they follow the Allow-all group above.
+
+User-agent: GPTBot
+Disallow: /literature-notes/
+
+User-agent: ClaudeBot
+Disallow: /literature-notes/
+
+User-agent: Google-Extended
+Disallow: /literature-notes/
+
+User-agent: PerplexityBot
+Disallow: /literature-notes/
+
+User-agent: CCBot
+Disallow: /literature-notes/
+
+Sitemap: https://www.pelayoarbues.com/sitemap.xml

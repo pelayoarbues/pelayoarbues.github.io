@@ -42,6 +42,11 @@ export interface BuildCtx {
   hashedResourceNames?: HashedResourceNames
   /** Maps CSS content strings to their emitted hashed filenames. Populated by ComponentResources. */
   componentCssMap?: Map<string, string>
+  /**
+   * Inline plugin CSS concatenated into index.css. pageResources omits these so
+   * they are not also emitted as separate render-blocking stylesheets.
+   */
+  bundledInlineCss?: Set<string>
   /** Maps inline CSS/JS content to extracted external file paths. Populated by ComponentResources. */
   extractedInlineResources?: Map<string, string>
 }

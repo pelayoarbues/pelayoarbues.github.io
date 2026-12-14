@@ -16,6 +16,7 @@ import { styleText } from "util"
 import { resolveFrame } from "./frames"
 import type { TreeTransform } from "../plugins/types"
 import type { BuildCtx } from "../util/ctx"
+import { pageAssetsForMath, treeHasKatex } from "../util/katex"
 
 interface RenderComponents {
   head: QuartzComponent
@@ -51,12 +52,17 @@ export function pageResources(
   }
 
   const extracted = ctx?.extractedInlineResources
-  const resolvedCss: CSSResource[] = staticResources.css.map((resource) => {
-    if (!(resource.inline ?? false) || !extracted) return resource
+  const bundledInlineCss = ctx?.bundledInlineCss
+  const resolvedCss: CSSResource[] = []
+  for (const resource of staticResources.css) {
+    if (bundledInlineCss?.has(resource.content)) continue
+    if (!(resource.inline ?? false) || !extracted) {
+      resolvedCss.push(resource)
+      continue
+    }
     const filename = extracted.get(resource.content)
-    if (!filename) return resource
-    return { content: joinSegments(baseDir, filename) }
-  })
+    resolvedCss.push(filename ? { content: joinSegments(baseDir, filename) } : resource)
+  }
 
   const resolvedJs: JSResource[] = staticResources.js.map((resource) => {
     if (resource.contentType !== "inline" || !extracted) return resource
@@ -320,6 +326,8 @@ export function renderPage(
 
   // set componentData.tree to the edited html that has transclusions rendered
   componentData.tree = root
+  const pageAssets = pageAssetsForMath(pageResources, treeHasKatex(root))
+  componentData.externalResources = pageAssets
 
   const {
     head: Head,
@@ -366,7 +374,7 @@ export function renderPage(
           </Body>
         </div>
       </body>
-      {pageResources.js
+      {pageAssets.js
         .filter((resource) => resource.loadTime === "afterDOMReady")
         .map((res) => JSResourceToScriptElement(res, true))}
     </html>

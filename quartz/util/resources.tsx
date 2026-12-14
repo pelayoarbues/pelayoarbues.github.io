@@ -55,7 +55,7 @@ export function CSSResourceToStyleElement(resource: CSSResource, preserve?: bool
         href={resource.content}
         rel="stylesheet"
         type="text/css"
-        data-persist={spaPreserve}
+        {...(spaPreserve ? { "data-persist": true } : {})}
       />
     )
   }

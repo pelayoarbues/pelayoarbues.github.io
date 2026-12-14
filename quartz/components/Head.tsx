@@ -1,6 +1,7 @@
 import { i18n } from "../i18n"
 import { FullSlug, getFileExtension, joinSegments, pathToRoot, simplifySlug } from "../util/path"
 import { CSSResourceToStyleElement, JSResourceToScriptElement } from "../util/resources"
+import { treeHasKatex } from "../util/katex"
 import { googleFontHref, googleFontSubsetHref } from "../util/theme"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import { unescapeHTML } from "../util/escape"
@@ -11,6 +12,7 @@ export default (() => {
     fileData,
     externalResources,
     ctx,
+    tree,
   }: QuartzComponentProps) => {
     const titleSuffix = cfg.pageTitleSuffix ?? ""
     const title =
@@ -27,12 +29,34 @@ export default (() => {
     const baseDir = fileData.slug === "404" ? path : pathToRoot(fileData.slug!)
     const iconPath = joinSegments(baseDir, "static/icon.png")
 
-    // Public URL of this page, in the same form the sitemap lists:
-    // `folder/` for `folder/index`, and the site root for the home page.
-    const isNotFound = fileData.slug === "404"
-    const pageUrl = isNotFound
-      ? url.toString()
-      : joinSegments(url.toString(), encodeURI(simplifySlug(fileData.slug!)))
+    // Pretty URL: "index" -> https://host/ , folder indexes keep a trailing slash.
+    const canonicalHref =
+      cfg.baseUrl && fileData.slug
+        ? joinSegments(`https://${cfg.baseUrl}`, simplifySlug(fileData.slug))
+        : undefined
+    const personJsonLd = cfg.baseUrl
+      ? JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Person",
+          name: "Pelayo Arbués",
+          url: joinSegments(`https://${cfg.baseUrl}`, "/"),
+          description: "Leads AI and Data Science at idealista",
+          worksFor: {
+            "@type": "Organization",
+            name: "idealista",
+          },
+          alumniOf: {
+            "@type": "CollegeOrUniversity",
+            name: "University of Oviedo",
+          },
+          sameAs: [
+            "https://www.linkedin.com/in/pelayoarbues",
+            "https://twitter.com/pelayoarbues",
+            "https://github.com/pelayoarbues",
+            "https://bsky.app/profile/pelayoarbues.com",
+          ],
+        }).replace(/</g, "\\u003c")
+      : undefined
 
     const usesCustomOgImage = ctx.cfg.plugins.emitters.some(
       (e) => e.name === CustomOgImagesEmitterName,
@@ -62,7 +86,9 @@ export default (() => {
             )}
           </>
         )}
-        <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossOrigin="anonymous" />
+        {treeHasKatex(tree) && (
+          <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="anonymous" />
+        )}
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
         <meta name="og:site_name" content={cfg.pageTitle}></meta>
@@ -86,12 +112,18 @@ export default (() => {
           </>
         )}
 
-        {cfg.baseUrl && (
+        {canonicalHref && (
           <>
+            {fileData.slug !== "404" && <link rel="canonical" href={canonicalHref} />}
             <meta property="twitter:domain" content={cfg.baseUrl}></meta>
-            <meta property="og:url" content={pageUrl}></meta>
-            <meta property="twitter:url" content={pageUrl}></meta>
-            {!isNotFound && <link rel="canonical" href={pageUrl} />}
+            <meta property="og:url" content={canonicalHref}></meta>
+            <meta property="twitter:url" content={canonicalHref}></meta>
+            {personJsonLd && (
+              <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: personJsonLd }}
+              />
+            )}
           </>
         )}
 
@@ -105,7 +137,7 @@ export default (() => {
           data-token="p.eyJ1IjogIjFhYTEyN2VjLWI0MTEtNDdjNS1iNWQzLTA5OGE2NDZjMWZhYSIsICJpZCI6ICI5YzFhNzE4Zi0xNjA1LTRmMTUtOGQ3Yy05NzliMDBjNWVmNTcifQ.-aCZYTIrTPiQCDYC_zS0dH0IVOXqI9ThnK39DMDgY7c"
         />
 
-        {css.map((resource) => CSSResourceToStyleElement(resource, true))}
+        {css.map((resource) => CSSResourceToStyleElement(resource, resource.spaPreserve !== false))}
         {js
           .filter((resource) => resource.loadTime === "beforeDOMReady")
           .map((res) => JSResourceToScriptElement(res, true))}

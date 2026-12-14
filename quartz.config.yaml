@@ -112,7 +112,9 @@ plugins:
     enabled: true
     options:
       useThemeFonts: false
-      fontOrigin: googleFonts
+      # The theme already requests these faces from Google Fonts. "local" keeps
+      # the font-family rules without a second stylesheet request.
+      fontOrigin: local
       title: Inter
       header: Inter
       body: Roboto
@@ -150,6 +152,12 @@ plugins:
       rssIncludedSections:
         - notes
         - writing
+      # Keep literature notes published, but out of the sitemap and out of the
+      # full-text search index. Titles, links, and tags stay in contentIndex.json.
+      sitemapExcludePrefixes:
+        - literature-notes
+      omitContentPrefixes:
+        - literature-notes
   - source: github:quartz-community/favicon
     enabled: true
   - source: github:quartz-community/og-image
