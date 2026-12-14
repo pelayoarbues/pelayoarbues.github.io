@@ -114,7 +114,7 @@ export default (() => {
 
         {canonicalHref && (
           <>
-            <link rel="canonical" href={canonicalHref} />
+            {fileData.slug !== "404" && <link rel="canonical" href={canonicalHref} />}
             <meta property="twitter:domain" content={cfg.baseUrl}></meta>
             <meta property="og:url" content={canonicalHref}></meta>
             <meta property="twitter:url" content={canonicalHref}></meta>
