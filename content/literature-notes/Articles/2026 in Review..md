@@ -1,0 +1,19 @@
+---
+author: "[[lethain.com]]"
+title: '2026 in Review.'
+date: "2026-12-21"
+tags:
+  - "articles"
+  - literature-note
+---
+![rw-book-cover](https://lethain.com/static/author.png)
+
+## Metadata
+- Author: [[lethain.com]]
+- Full Title: 2026 in Review.
+- URL: https://lethain.com/2026-in-review/
+
+## Highlights
+- This has been the most chaotic year professionally in recent memory for me, and I’ve learned more this year than I have in some three- or four- year stretches earlier in my career. It’s also been a good family year. These are my notes. ([View Highlight](https://read.readwise.io/read/01maancaanha5kcnkrd9x4ekhx))
+- What have I learned from doing this for a decade? Most of my thoughts from [2022](https://lethain.com/2022-in-review/) still ring true, which is that it’s easy to set too many goals. It’s also easy to set goals which don’t really matter much to me, and are a bit of a distraction, unless I have a clear sense of what I’m trying to do longer term. ([View Highlight](https://read.readwise.io/read/01maandcmj5yjzbhv32c7bt480))
+- For me, the idea of [Advancing the industry](https://lethain.com/advancing-the-industry/) (and [part two](https://lethain.com/advancing-the-industry-pt2/)) has been especially helpful as I think about the long-term impact I want to have on the world outside of any particular role. That said, to be totally honest, I’ve been quite consumed by my work and my family this year, and I imagine it will be the same next year as well, so I anticipate keeping these personal goals similarly minimal for the next year or two. ([View Highlight](https://read.readwise.io/read/01maandmyx17gc8amjm83c9fnh))
