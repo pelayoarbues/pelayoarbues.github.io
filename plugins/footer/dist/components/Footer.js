@@ -3,7 +3,7 @@ import { h } from "preact"
 const style = `footer {
   text-align: left;
   margin-bottom: 4rem;
-  opacity: 0.7;
+  color: var(--darkgray);
 }
 
 footer ul {

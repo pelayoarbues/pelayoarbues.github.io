@@ -5,6 +5,52 @@
   font-weight: lighter;
 }
 
+.recent-notes > h2,
+.graph > h2,
+.backlinks > h2 {
+  margin: 0.5rem 0 0 0;
+  font-size: 1rem;
+}
+
+.graph > h2,
+.backlinks > h2 {
+  margin: 0;
+}
+
+.section h2 {
+  margin: 0;
+}
+
+.section > .desc > h2 > a,
+.recent-notes .section > .desc > h2 > a {
+  background-color: transparent;
+}
+
+.recent-notes > ul.recent-ul > li .section > .meta,
+.section .meta {
+  opacity: 1;
+  color: var(--darkgray);
+}
+
+.explorer-content ul li > a {
+  opacity: 1;
+  color: var(--darkgray);
+}
+
+.explorer-content ul li > a.active {
+  opacity: 1;
+  color: var(--tertiary);
+}
+
+.search > .search-button > p {
+  color: var(--darkgray);
+}
+
+footer {
+  opacity: 1;
+  color: var(--darkgray);
+}
+
 a.internal {
   color: var(--darkgray);
   text-decoration: underline;

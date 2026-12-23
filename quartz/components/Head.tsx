@@ -6,6 +6,9 @@ import { googleFontHref, googleFontSubsetHref } from "../util/theme"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import { unescapeHTML } from "../util/escape"
 import { CustomOgImagesEmitterName } from "../../.quartz/plugins"
+// @ts-ignore
+import a11yScript from "./scripts/a11y.inline.ts"
+
 export default (() => {
   const Head: QuartzComponent = ({
     cfg,
@@ -79,10 +82,34 @@ export default (() => {
         {cfg.theme.cdnCaching && cfg.theme.fontOrigin === "googleFonts" && (
           <>
             <link rel="preconnect" href="https://fonts.googleapis.com" />
-            <link rel="preconnect" href="https://fonts.gstatic.com" />
-            <link rel="stylesheet" href={googleFontHref(cfg.theme)} />
+            <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+            <link rel="preload" href={googleFontHref(cfg.theme)} as="style" />
+            <link
+              rel="stylesheet"
+              href={googleFontHref(cfg.theme)}
+              media="print"
+              {...{ onload: "this.media='all'" }}
+            />
+            <noscript>
+              <link rel="stylesheet" href={googleFontHref(cfg.theme)} />
+            </noscript>
             {cfg.theme.typography.title && (
-              <link rel="stylesheet" href={googleFontSubsetHref(cfg.theme, cfg.pageTitle)} />
+              <>
+                <link
+                  rel="preload"
+                  href={googleFontSubsetHref(cfg.theme, cfg.pageTitle)}
+                  as="style"
+                />
+                <link
+                  rel="stylesheet"
+                  href={googleFontSubsetHref(cfg.theme, cfg.pageTitle)}
+                  media="print"
+                  {...{ onload: "this.media='all'" }}
+                />
+                <noscript>
+                  <link rel="stylesheet" href={googleFontSubsetHref(cfg.theme, cfg.pageTitle)} />
+                </noscript>
+              </>
             )}
           </>
         )}
@@ -152,5 +179,6 @@ export default (() => {
     )
   }
 
+  Head.afterDOMLoaded = a11yScript
   return Head
 }) satisfies QuartzComponentConstructor
