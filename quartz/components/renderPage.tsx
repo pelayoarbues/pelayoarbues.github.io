@@ -17,6 +17,7 @@ import { resolveFrame } from "./frames"
 import type { TreeTransform } from "../plugins/types"
 import type { BuildCtx } from "../util/ctx"
 import { pageAssetsForMath, treeHasKatex } from "../util/katex"
+import { applyAccessibilityFixes } from "./a11y"
 
 interface RenderComponents {
   head: QuartzComponent
@@ -380,5 +381,5 @@ export function renderPage(
     </html>
   )
 
-  return "<!DOCTYPE html>\n" + render(doc)
+  return applyAccessibilityFixes("<!DOCTYPE html>\n" + render(doc))
 }
