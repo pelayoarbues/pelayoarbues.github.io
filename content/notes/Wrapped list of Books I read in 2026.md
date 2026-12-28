@@ -1,6 +1,6 @@
 ---
 title: 2026 Reading Wrapped
-date: 2026-01-07
+date: 2026-12-28
 tags:
   - books
   - "#permanent-note"
