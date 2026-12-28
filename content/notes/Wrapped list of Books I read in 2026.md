@@ -7,7 +7,7 @@ tags:
   - wrapped
 ---
 
-Let me share the books I read in 2026, with a few lines on each one.
+Let me share the books I read in 2026, with a few lines on each one. You may also want to check previous years ([2024](notes/Wrapped%20list%20of%20Books%20I%20read%20in%202024.md), [2025](notes/Wrapped%20list%20of%20Books%20I%20read%20in%202025.md)).
 
 ## My Top 10 of 2026
 
