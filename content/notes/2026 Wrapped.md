@@ -1,6 +1,6 @@
 ---
 title: 2026 Wrapped
-date: 2026-12-16
+date: 2026-12-29
 tags:
   - fleeting
 ---
@@ -19,6 +19,10 @@ Now that [my role is more strategic](mocs/moc-management.md), I need to be there
 Despite all those meetings and work trips, [I am cooking again](notes/I%20am%20cooking%20again.md) as an [Individual Contributor](notes/Dont%20get%20too%20rusty.md). I have been building one of our internal AI projects to reduce the workload of our content moderation team. 
 
 In this project I have learned a lot about [building agentic solutions](notes/Context%20Engineering.md) in a demanding production environment. It has been stressful at times, especially when I found myself [drowning in meetings](notes/Headspace%20for%20managers.md). But it has been great to partner with other people, design and iterate on evals together and put AI to work. In particular, I have seen how [a team of two people](notes/Team%20size%20trade-off.%20Coordination%20costs%20Vs%20collective%20intelligence.md) can work really fast when their skills are complementary. 
+
+Speaking of stress, by the end of November I was totally exhausted. I was managing many things at the same time. On top of that, I had to travel quite a lot, got sick and could not go to the gym for a few days. The perfect recipe for coping badly with stress.
+
+Coding agents are awesome, but they push you to run many things in parallel. Somehow, they are also addictive for those of us who love building things. One of those days I had been working till late and found that I could not sleep. It was not excitement, not worry: it was as if my brain was not able to stop and wanted more and more. Not a good experience, but I learned my lesson. I started to be more mindful about what I was doing and stopped chasing agents every time they demanded my attention. I'm afraid this might soon be a new reality for many people, so watch out for the signals. A restless brain that won't switch off at night is a pretty clear warning sign.
 
 ## Public Speaking
 
