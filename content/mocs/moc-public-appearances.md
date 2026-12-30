@@ -5,6 +5,7 @@ tags:
   - speaking
 ---
 ## 2026
+- [Los datos detrás de tu próxima vivienda](appearances/2026/catedra-merkle-datos-vivienda/Los%20datos%20detrás%20de%20tu%20próxima%20vivienda.md)
 - [Follow the Question, Build Your Toolkit](appearances/2026/uc3m-follow-the-question/Follow%20the%20Question,%20Build%20Your%20Toolkit.md)
 - [Performanze - Open C](appearances/2026/performanze-open-c/Performanze%20-%20Open%20C.md)
 - [De la intuición al dato](appearances/2026/inspirina-uci-data/De%20la%20intuicion%20al%20dato.md)

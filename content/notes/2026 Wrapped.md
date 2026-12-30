@@ -26,7 +26,7 @@ Coding agents are awesome, but they push you to run many things in parallel. Som
 
 ## Public Speaking
 
-I have also [gone back to public speaking](notes/Back%20to%20public%20speaking.md). After a couple of years [keeping a low profile](notes/No%20public%20speaking%20in%202024.md) at events and industry talks, I felt a responsibility to share my view on AI in different forums: five [talks, panels and podcasts](mocs/moc-public-appearances.md) this year. There are lots of people out there talking about toy projects and PoCs, and not so many sharing their actual experience building [systems that really work in companies](notes/Sucessful%20Model.md). 
+I have also [gone back to public speaking](notes/Back%20to%20public%20speaking.md). After a couple of years [keeping a low profile](notes/No%20public%20speaking%20in%202024.md) at events and industry talks, I felt a responsibility to share my view on AI in different forums: six [talks, panels and podcasts](mocs/moc-public-appearances.md) this year. There are lots of people out there talking about toy projects and PoCs, and not so many sharing their actual experience building [systems that really work in companies](notes/Sucessful%20Model.md). 
 
 I think I can share a more realistic look at what it means to serve AI solutions to millions of users. Although I always welcome newcomers to the field, on social networks you can notice that there are many who [just want to increase their followers](notes/Self-proclaimed%20experts.md) by repeating the same info you can read everywhere, or by writing bait. 
 
@@ -37,6 +37,7 @@ Here are my talks and what I talked about:
 - [De la intuición al dato](appearances/2026/inspirina-uci-data/De%20la%20intuicion%20al%20dato.md) (April): a talk at Inspirina UCI Data on building a culture of better decisions at idealista, where [being informed by data is necessary but not sufficient](notes/Data%20is%20not%20objective.md).
 - [Open C x Performanze](appearances/2026/performanze-open-c/Performanze%20-%20Open%20C.md) (May): a podcast on [weighing decisions by impact and risk](notes/Reversible%20and%20irreversible%20decision%20making.md), why data teams sell trust rather than data, and letting people experiment with AI while making sure it reaches the core of the business.
 - [Follow the Question, Build Your Toolkit](appearances/2026/uc3m-follow-the-question/Follow%20the%20Question,%20Build%20Your%20Toolkit.md) (September): the opening talk of UC3M's Master in Computational Social Science. I used my own path from economics research to leading Data Science and AI at idealista to argue that careers grow from a loop: a question you care about, a wall, a missing tool, and the work of getting it.
+- [Los datos detrás de tu próxima vivienda](appearances/2026/catedra-merkle-datos-vivienda/Los%20datos%20detrás%20de%20tu%20próxima%20vivienda.md) (December): a masterclass for the Cátedra Merkle at the Escuela Politécnica de Ingeniería de Gijón, on how AI is transforming workflows inside a large company, how to manage that change in an orderly, governed way, and what it means for junior talent.
 
 
 ## Body
